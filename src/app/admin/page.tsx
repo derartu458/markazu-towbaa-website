@@ -25,9 +25,7 @@ export default async function AdminDashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    redirect("/admin/login");
-  }
+  if (!user) redirect("/admin/login");
 
   const { data: profile, error } = await supabase
     .from("admin_profiles")
@@ -36,6 +34,14 @@ export default async function AdminDashboardPage() {
     .maybeSingle();
 
   if (error || !profile || !profile.is_active) {
+    await supabase.auth.signOut();
+    redirect("/admin/login");
+  }
+
+  async function signOut() {
+    "use server";
+
+    const supabase = await createClient();
     await supabase.auth.signOut();
     redirect("/admin/login");
   }
@@ -51,11 +57,22 @@ export default async function AdminDashboardPage() {
             </h1>
           </div>
 
-          <span className="rounded-full border border-[#d4af37]/50 px-4 py-2 text-sm gold-text">
-            {profile.role === "super_admin"
-              ? "Super Admin"
-              : "Admin"}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full border border-[#d4af37]/50 px-4 py-2 text-sm gold-text">
+              {profile.role === "super_admin"
+                ? "Super Admin"
+                : "Admin"}
+            </span>
+
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="rounded-lg border border-red-500/50 px-4 py-2 text-sm text-red-300"
+              >
+                Logout
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 
@@ -88,10 +105,7 @@ export default async function AdminDashboardPage() {
         </div>
 
         <div className="mt-10">
-          <Link
-            href="/"
-            className="text-sm gold-text underline"
-          >
+          <Link href="/" className="text-sm gold-text underline">
             Gara website jalqabaatti deebi'i
           </Link>
         </div>
