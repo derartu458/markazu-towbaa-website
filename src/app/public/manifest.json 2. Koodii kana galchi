@@ -1,0 +1,19 @@
+
+{
+  "id": "/",
+  "name": "At-Tawbaa Center",
+  "short_name": "At-Tawbaa",
+  "description": "At-Tawbaa Center for Memorizing and Teaching the Holy Quran with the Ten Qira'at in Chiro City, Ethiopia.",
+  "lang": "om",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "portrait",
+  "categories": [
+    "education",
+    "books"
+  ]
+}
